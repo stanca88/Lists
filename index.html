@@ -166,6 +166,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .mbar{display:flex;align-items:center;gap:4px;margin:-6px 0 6px -10px}
 .back{display:flex;align-items:center;gap:2px;height:40px;padding:0 10px 0 4px;border-radius:10px;color:var(--cd);font-weight:600;font-size:15px}
 .back svg{width:22px;height:22px}
+@media (min-width:760px){.mbar{display:none}.mhead{padding-top:max(36px,env(safe-area-inset-top))}}
 .main{--cd:color-mix(in oklab,var(--c) 82%,var(--ink))}
 .main.c-stone{--cd:light-dark(#4a463f,#d9d5cd)}
 .mtitle{display:flex;align-items:center;gap:12px;padding-top:10px}
@@ -408,7 +409,6 @@ button.memo:hover{background:color-mix(in oklab,var(--c) 24%,var(--card))}
 .toast:not(:has(button)){padding-right:18px}
 .toast button{height:34px;padding:0 14px;border-radius:999px;font-weight:600;background:color-mix(in oklab,var(--bg) 18%,transparent);flex:none}
 /* ---------- crumb, section homes, task sort ---------- */
-@media (min-width:760px){body.crumb .mbar{display:flex}}
 .back{transition:background .15s}
 .back:hover{background:color-mix(in oklab,var(--c) 10%,transparent)}
 .mcrumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -429,7 +429,6 @@ button.memo:hover{background:color-mix(in oklab,var(--c) 24%,var(--card))}
 .spill .sx svg{width:12px;height:12px;stroke-width:2.6}
 .spill button:hover{background:color-mix(in oklab,var(--c) 10%,transparent)}
 .home{padding-top:4px}
-.home>.fbar+.hfold,.home>.fbar+h3 .hfold{margin-top:6px}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .hcard{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 14px 10px 12px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);text-align:left;transition:background .15s}
 .hcard:hover{background:color-mix(in oklab,var(--card) 96%,var(--ink))}
@@ -442,7 +441,6 @@ button.memo:hover{background:color-mix(in oklab,var(--c) 24%,var(--card))}
 .hcard.newc .he{background:var(--hover);color:var(--mute)}
 .hcard.newc:hover{border-color:var(--ink);color:var(--ink)}
 .hfold{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--mute);margin:26px 2px 10px}
-.home>.hfold:first-child,.home>h3:first-child .hfold{margin-top:4px}
 .home>h3{margin:0;font:inherit}
 .home>h2{margin:0;font:inherit}
 .hsec{display:flex;align-items:center;gap:10px;margin:36px 2px 2px;font-size:19px;font-weight:650;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
@@ -452,8 +450,6 @@ button.memo:hover{background:color-mix(in oklab,var(--c) 24%,var(--card))}
 a.hsec{border-radius:8px;padding:2px 6px;margin-left:-4px;margin-right:-4px;width:max-content;max-width:100%}
 a.hsec:hover{background:var(--hover)}
 a.hsec .hgo{width:16px;height:16px;color:var(--faint)}
-.hsec+h3 .hfold,.hsec+.hfold,h2+h3 .hfold,h2+.hfold{margin-top:12px}
-h2+.ftiles,h2+.frows{margin-top:14px}
 .hfold svg{width:16px;height:16px}
 .hfold small{font-weight:500;color:var(--faint)}
 .home>.nempty{margin:0 2px}
@@ -467,7 +463,7 @@ a.gtog{text-decoration:none}
 .gtog .nc{padding-right:6px}
 .gh:has(.gtog.on){background:var(--sel)}
 .gh:has(.gtog.on) .gtog{background:none}
-.fbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 14px}
+.fbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:4px 0 6px}
 .fbar .fcount{font-size:13.5px;font-weight:600;color:var(--mute)}
 .vseg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--hover)}
 .vseg button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--mute)}
@@ -503,10 +499,18 @@ a.gtog{text-decoration:none}
 a.hfold{text-decoration:none;border-radius:8px;padding:2px 6px;margin-left:-4px;margin-right:-4px;width:max-content;max-width:100%}
 a.hfold:hover{color:var(--ink);background:var(--hover)}
 a.hfold .hgo{width:14px;height:14px;color:var(--faint)}
-.hhd{display:flex;align-items:center;gap:2px;margin:26px 0 10px}
-.home>.hhd:first-child,.home>.fbar+.hhd{margin-top:6px}
+.hhd{display:flex;align-items:center;gap:4px;min-height:32px}
 .hhd .hfold,.hhd .hsec{margin-top:0;margin-bottom:0}
-h2.hhd{margin:36px 0 2px}.home>h2.hhd:first-of-type{margin-top:10px}
+.home>h3.hhd{margin:32px 0 14px}
+.home>h3.hhd.shut{margin-bottom:0}
+.home>h3.hhd.shut+h3.hhd{margin-top:12px}
+.home>h2.hhd{margin:48px 0 18px}
+.home>h2.hhd.shut{margin-bottom:0}
+.home>h2.hhd.shut+h2.hhd{margin-top:28px}
+.home>.fbar+h2.hhd,.home>.fbar+h3.hhd,.home>h2.hhd:first-child{margin-top:8px}
+.home>h2.hhd+h3.hhd{margin-top:4px}
+.home>.hnew{margin-top:32px}
+.home>h2.hhd.shut+.hnew,.home>h3.hhd.shut+.hnew{margin-top:28px}
 .hchev{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--faint);flex:none}
 .hchev:hover{background:var(--hover);color:var(--ink)}
 .hchev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
@@ -1230,8 +1234,7 @@ function renderSide(){
     h+=navRow(k,v?.smart===k,c,I[ic],name,cn[k]);
   }
   const isOn=l=>!!v&&!v.smart&&v.sc===l.sc&&v.id===l.id;
-  const lrow=(l,mark)=>navRow(`list-${l.sc}-${l.id}`,isOn(l),col(l.color),emo(l)?esc(emo(l)):'',l.name||'Untitled',cn.list.get(lkey(l)),!emo(l),
-    mark&&l.sc==='f'?`<span class="nf" title="Shared with family">${I.fam}</span>`:'');
+  const lrow=(l,mark)=>navRow(`list-${l.sc}-${l.id}`,isOn(l),col(l.color),emo(l)?esc(emo(l)):'',l.name||'Untitled',cn.list.get(lkey(l)),!emo(l));
   const pref=sortPref(),Z=sideZones(pref,all),drag=!!S.priv&&!!S.db;
   const sb=$('#sortb');if(sb)sb.title=`Sort lists: ${SORTS[pref.by]}`;
   const dk=e=>drag?` data-dk="${esc(okey(e))}"`:'';
@@ -1244,7 +1247,7 @@ function renderSide(){
       if(e.k==='l'){s+=lr(e,false);continue}
       const g=e.g;
       const fon=v?.fid===g.id&&v.fsc===sc,fin=!fon&&!!v&&!v.smart&&!v.home&&!v.fid&&v.sc===sc&&g.lists.includes(sc+':'+v.id);
-      s+=`<div class="ng"${dk(e)}><div class="gh"><a class="gtog${fon?' on':''}${fin?' in':''}" href="#folder-${sc}-${esc(g.id)}"${fon?' aria-current="page"':''}><span class="ni">${I.folder}</span><span class="nn">${esc(g.name)}</span><span class="nc" aria-label="${e.kids.length} lists">${e.kids.length||''}</span></a>${edit?`<button class="gmore" data-gm="${esc(g.id)}" data-gs="${sc}" aria-label="${esc('Edit folder '+g.name)}" title="Edit folder">${I.dots}</button>`:''}</div></div>`;
+      s+=`<div class="ng"${dk(e)}><div class="gh"><a class="gtog${fon?' on':''}${fin?' in':''}" href="#folder-${sc}-${esc(g.id)}"${fon?' aria-current="page"':''}><span class="ni">${I.folder}</span><span class="nn">${esc(g.name)}</span></a>${edit?`<button class="gmore" data-gm="${esc(g.id)}" data-gs="${sc}" aria-label="${esc('Edit folder '+g.name)}" title="Edit folder">${I.dots}</button>`:''}</div></div>`;
     }
     s+='</div>';
     if(!order.length)s+=loading?'<div class="nsk"></div><div class="nsk"></div>':`<p class="nempty">${sc==='f'?'No family lists yet.':'No private lists yet.'}</p>`;
@@ -1379,7 +1382,7 @@ function renderMain(){
   if(!open.length)h=empty;
   sortMark(v);
   if(done.length){
-    h+=`<div class="donehead"><button class="donetog" id="donetog" aria-expanded="${S.showDone}">${I.chev}<span>Completed ${done.length}</span></button>${v.smart?'':'<button class="clear" id="clear">Clear completed</button>'}</div>`;
+    h+=`<div class="donehead"><button class="donetog" id="donetog" aria-expanded="${S.showDone}">${I.chev}<span>Completed</span></button>${v.smart?'':'<button class="clear" id="clear">Clear completed</button>'}</div>`;
     if(S.showDone)h+=`<ul class="items">${done.map(i=>row(i,ctx)).join('')}</ul>`;
   }
   $('#list').innerHTML=h;
@@ -1411,7 +1414,7 @@ function renderFolder(v){
   }
   if(document.activeElement!==vn)vn.value=g.name;vn.readOnly=!edit;vn.setAttribute('aria-label','Folder name');
   $('#more').hidden=!edit;$('#more').setAttribute('aria-label','Edit folder');$('#addwrap').hidden=true;
-  $('#mmeta').hidden=false;$('#mmeta').innerHTML=`${sc==='f'?I.fam:I.lock}<span>${SECN[sc]}</span>`;
+  $('#mmeta').hidden=true;$('#mmeta').innerHTML='';
   const key=vh(v);if(key!==S.lastView){S.lastView=key;scrollTo(0,0)}
   const all=allItems();
   const pref=sortPref(),act=activity(all),cmp=byOrder(pref.by==='custom'?'name':pref.by),sorted=pref.by!=='created';
@@ -1425,7 +1428,7 @@ function renderFolder(v){
   if(loading&&!kids.length){$('#list').innerHTML='<div class="skrow"></div>'.repeat(3);return}
   if(!kids.length){$('#list').innerHTML=emptyHtml(I.folder,'No lists in this folder yet',edit?'Make a new list here, or move a list in from its menu.':'Lists added to this folder show up here.',canNew?`<button class="btn" id="fnew">${I.plus}New list</button>`:'');return}
   const body=mode==='list'?`<div class="frows">${kids.map(frow).join('')}${canNew?nl:''}</div>`:`<div class="ftiles">${kids.map(ftile).join('')}${canNew?nl:''}</div>`;
-  $('#list').innerHTML=`<div class="fpage"><div class="fbar"><span class="fcount">${kids.length} list${kids.length===1?'':'s'}</span>${seg}</div>${body}</div>`;
+  $('#list').innerHTML=`<div class="fpage"><div class="fbar">${seg}</div>${body}</div>`;
 }
 function setFview(m){S.fview=m;if(S.priv)setSide({fview:m});else renderMain()}
 // Home pages: one for each section, and one for all lists. Folders and lists show as cards, in the person's sidebar order.
@@ -1441,7 +1444,7 @@ function homeBody(sc,all,mode,box){
   if(own){fe1=inOrder(sc,fe);loose=inOrder(sc,loose)}else if(sorted)fe1=fe.sort(cmp);
   const ffirst=own?(()=>{const z=inOrder(sc,[...fe,...loose]);return !z.length||z[0].k==='g'})():pref.first!=='lists';
   const shut=new Set(side().shut);
-  const fb=fe1.map(x=>(x.open=!shut.has('g:'+sc+':'+x.g.id),x)).map(x=>`<h3 class="hhd"><a class="hfold" href="#folder-${sc}-${esc(x.g.id)}">${I.folder}<span>${esc(x.name)}</span><small>${x.kids.length}</small></a>${chevBtn('data-hg="'+esc(x.g.id)+'" data-hs="'+sc+'"',x.open,x.name)}</h3>`+
+  const fb=fe1.map(x=>(x.open=!shut.has('g:'+sc+':'+x.g.id),x)).map(x=>`<h3 class="hhd${x.open?'':' shut'}"><a class="hfold" href="#folder-${sc}-${esc(x.g.id)}">${I.folder}<span>${esc(x.name)}</span></a>${chevBtn('data-hg="'+esc(x.g.id)+'" data-hs="'+sc+'"',x.open,x.name)}</h3>`+
     (!x.open?'':x.kids.length?box(sc,x.kids):'<p class="nempty">No lists in this folder yet.</p>')).join('');
   const lb=loose.length?box(sc,loose):'';
   return{html:ffirst?fb+lb:lb+fb,nl:L.length,nf:fe.length};
@@ -1470,17 +1473,17 @@ function renderHome(v){
     if(fav.length){
       const fbx=mode==='list'?`<div class="frows">${fav.map(e=>listCards(e.l.sc,all,mode).frow(e)).join('')}</div>`:`<div class="ftiles">${fav.map(e=>listCards(e.l.sc,all,mode).ftile(e)).join('')}</div>`;
       const op=!side().shut.includes('fav');
-      body+=`<h2 class="hhd"><span class="hsec">${I.star}<span>Favorites</span><small>${fav.length}</small></span>${chevBtn('data-hsec="fav"',op,'Favorites')}</h2>`+(op?fbx:'');
+      body+=`<h2 class="hhd${op?'':' shut'}"><span class="hsec">${I.star}<span>Favorites</span></span>${chevBtn('data-hsec="fav"',op,'Favorites')}</h2>`+(op?fbx:'');
     }
     for(const x of secs){
       const r=homeBody(x,all,mode,box);nl+=r.nl;nf+=r.nf;
       const op=!side().shut.includes(x);
-      body+=`<h2 class="hhd"><a class="hsec" href="#home-${x}">${x==='f'?I.fam:I.lock}<span>${SECN[x]}</span><small>${r.nl}</small></a>${chevBtn('data-hsec="'+x+'"',op,SECN[x])}</h2>`+(!op?'':r.html||`<p class="nempty">${x==='f'?'No family lists yet.':'No private lists yet.'}</p>`);
+      body+=`<h2 class="hhd${op?'':' shut'}"><a class="hsec" href="#home-${x}">${x==='f'?I.fam:I.lock}<span>${SECN[x]}</span></a>${chevBtn('data-hsec="'+x+'"',op,SECN[x])}</h2>`+(!op?'':r.html||`<p class="nempty">${x==='f'?'No family lists yet.':'No private lists yet.'}</p>`);
     }
   }else{const r=homeBody(sc,all,mode,box);body=r.html;nl=r.nl;nf=r.nf}
   const nb=canNew?(mode==='list'?`<div class="frows hnew"><button class="frow newc" id="hnew"><span class="fe">${I.plus}</span><span class="fn"><b>New list</b></span></button></div>`:
     `<div class="ftiles hnew"><button class="ftile newc" id="hnew"><span class="fe">${I.plus}</span><span>New list</span></button></div>`):'';
-  const top=`<div class="fbar"><span class="fcount">${nl} list${nl===1?'':'s'}${nf?`, ${nf} folder${nf===1?'':'s'}`:''}</span>${seg}</div>`;
+  const top=`<div class="fbar">${seg}</div>`;
   $('#list').innerHTML=`<div class="home">${top}${body}${nb}</div>`;
 }
 function itemSortSheet(){
@@ -1490,7 +1493,7 @@ function itemSortSheet(){
     name:'<svg viewBox="0 0 24 24"><path d="M3.5 18 7 7.5 10.5 18M4.7 14.5h4.6M14 7.5h6l-6 10.5h6"/></svg>',due:I.cal,star:I.star},
     help={added:'When each task was added.',name:'Alphabetical by task.',due:'Tasks with a due date come first.',star:'Starred tasks come first.'};
   const seg=()=>IDIRS[pr.by].map((t,i)=>`<label><input type="radio" name="idir" value="${i?'desc':'asc'}"${(pr.dir==='desc')===!!i?' checked':''}><span>${t}</span></label>`).join('');
-  sheet(`<h3>Sort tasks</h3><p class="lead">Saved just for you${v.smart?'':' in this list'}. Completed tasks stay at the bottom, also in name order when you sort by name.</p>
+  sheet(`<h3>Sort tasks</h3>
    <fieldset class="vis"><legend>Order by</legend>
     ${Object.keys(ISORTS).map(k=>`<label class="opt"><input type="radio" name="iby" value="${k}"${pr.by===k?' checked':''}><span class="ob">${ic[k]}<b>${ISORTS[k]}</b><small>${help[k]}</small></span></label>`).join('')}
    </fieldset>
